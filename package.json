@@ -1,0 +1,43 @@
+{
+  "name": "nz-chat-firestore-rules",
+  "version": "1.0.0",
+  "description": "Firestore security rules for NZ-Chat application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:rules": "firebase firestore:rules:validate rules/production/firestore.rules",
+    "deploy:dev": "firebase deploy --only firestore:rules --project dev",
+    "deploy:staging": "firebase deploy --only firestore:rules --project staging",
+    "deploy:prod": "firebase deploy --only firestore:rules --project production",
+    "emulator:start": "firebase emulators:start --only firestore",
+    "emulator:stop": "firebase emulators:stop",
+    "validate:all": "npm run validate:dev && npm run validate:staging && npm run validate:prod",
+    "validate:dev": "firebase firestore:rules:validate rules/development/firestore.rules",
+    "validate:staging": "firebase firestore:rules:validate rules/staging/firestore.rules",
+    "validate:prod": "firebase firestore:rules:validate rules/production/firestore.rules"
+  },
+  "keywords": [
+    "firebase",
+    "firestore",
+    "security",
+    "rules",
+    "chat",
+    "nz-chat"
+  ],
+  "author": "NZ-Chat Team",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/nz-chat-firestore-rules.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/nz-chat-firestore-rules/issues"
+  },
+  "homepage": "https://github.com/your-org/nz-chat-firestore-rules#readme"
+}
