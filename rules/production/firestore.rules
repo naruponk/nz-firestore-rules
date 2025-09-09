@@ -19,15 +19,15 @@ service cloud.firestore {
 
       // Create: only the authenticated owner can create their own feed
       allow create: if signedIn()
-        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.author.uid == request.auth.uid
         && validFeedCreate();
 
       // Update: only owner or admin, with immutable fields protected
-      allow update: if (isOwner(resource.data.authorId) || isAdmin())
+      allow update: if (isOwner(resource.data.author.uid) || isAdmin())
         && validFeedUpdate();
 
       // Delete: only owner or admin
-      allow delete: if isOwner(resource.data.authorId) || isAdmin();
+      allow delete: if isOwner(resource.data.author.uid) || isAdmin();
 
       // -------------------------------
       // Subcollection: likes
@@ -60,10 +60,11 @@ service cloud.firestore {
     // ---------------------------------------------------------
     function validFeedCreate() {
       return request.resource.data.keys().hasOnly([
-        'authorId','description','media','visibility',
+        'author','description','media','visibility',
         'createDate','processed','stats','audit'
       ])
-      && request.resource.data.authorId is string
+      && request.resource.data.author is map
+      && request.resource.data.author.uid == request.auth.uid
       && request.resource.data.description is string
       && isVisibility(request.resource.data.visibility)
       && request.resource.data.createDate is timestamp
@@ -74,7 +75,7 @@ service cloud.firestore {
     }
 
     function validFeedUpdate() {
-      return request.resource.data.authorId == resource.data.authorId
+      return request.resource.data.author == resource.data.author
         && request.resource.data.createDate == resource.data.createDate
         // Allow only specific keys to be updated
         && request.resource.data.keys().hasOnly(
